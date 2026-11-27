@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* ---------- Colour palette ----------
+   Every text colour below passes WCAG AA contrast (4.5:1) on the backgrounds it is used on.
+   Use them in classes like: bg-clay, text-ink, border-line, bg-teal-soft */
+@theme {
+  --color-clay: #a8461f;        /* main brand colour (terracotta) - buttons, links */
+  --color-clay-dark: #8a3817;   /* hover state */
+  --color-clay-soft: #fbeee6;   /* light background for highlights */
+
+  --color-teal: #1f5f5b;        /* second colour - navbar, headings */
+  --color-teal-soft: #e6f0ef;
+
+  --color-cream: #faf6ef;       /* page background */
+  --color-ink: #2b2118;         /* main text */
+  --color-muted: #6b5d50;       /* secondary text */
+  --color-line: #e7ddcf;        /* borders */
+
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-success: #276a43;
+  --color-success-soft: #e8f3ec;
+
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+}
+
+/* ---------- Default styles ---------- */
+@layer base {
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display text-teal;
+  }
+
+  /* Clear keyboard focus outline on everything (important for accessibility) */
+  :focus-visible {
+    outline: 3px solid var(--color-clay);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Reusable classes ---------- */
+@layer components {
+  .card {
+    @apply bg-white border border-line rounded-2xl shadow-sm p-6 sm:p-8;
+  }
+
+  .label {
+    @apply block mb-1.5 text-sm font-semibold text-ink;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-ink
+      placeholder:text-muted/70 focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/30;
+  }
+
+  .input:disabled {
+    @apply bg-cream text-muted cursor-not-allowed;
+  }
+
+  /* Use together: className="btn btn-primary" */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-semibold
+      transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-clay text-white hover:bg-clay-dark;
+  }
+
+  .btn-outline {
+    @apply border-2 border-clay text-clay hover:bg-clay-soft;
+  }
+
+  .link {
+    @apply font-semibold text-clay underline underline-offset-2 hover:text-clay-dark;
+  }
+
+  .alert-error {
+    @apply rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-danger;
+  }
+
+  .alert-success {
+    @apply rounded-lg border border-success/30 bg-success-soft px-4 py-3 text-success;
+  }
+}

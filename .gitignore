@@ -1,0 +1,11 @@
+# Reports / documents
+CraftAble_Interim_Report.pdf
+
+# Dependencies
+node_modules/
+
+# Environment files (contain passwords and secrets)
+.env
+
+# Build output
+dist/
