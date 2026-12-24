@@ -8,8 +8,11 @@ const BuyerDashboard = () => {
     <div className="space-y-8">
       <section className="card bg-teal-soft border-teal/20">
         <h1 className="text-3xl font-bold">Hello, {user.full_name}</h1>
-        <p className="mt-2 text-muted">Your orders and wishlist will appear here.</p>
-        <Link to="/profile" className="btn btn-primary mt-6">Add your delivery address</Link>
+        <p className="mt-2 text-muted">Explore handmade crafts or update your delivery details.</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link to="/products" className="btn btn-primary">Browse handmade crafts</Link>
+          <Link to="/profile" className="btn btn-outline bg-white">Delivery address</Link>
+        </div>
       </section>
 
       <section className="grid gap-4 sm:grid-cols-3" aria-label="Account summary">

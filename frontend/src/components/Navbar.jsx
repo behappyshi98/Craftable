@@ -1,6 +1,7 @@
 import { Link, NavLink, useNavigate } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import { roleHome } from "../utils/roleHome";
+import AccessibilityMenu from "./AccessibilityMenu";
 
 const navLinkClass = ({ isActive }) =>
   `px-3 py-2 rounded-lg text-sm font-medium ${
@@ -22,12 +23,18 @@ const Navbar = () => {
         Skip to main content
       </a>
 
-      <nav className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between" aria-label="Main">
+      <nav className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between" aria-label="Main">
         <Link to="/" className="font-display text-2xl font-bold text-white">
           Craft<span className="text-clay-soft">Able</span>
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <NavLink to="/products" className={navLinkClass}>
+            Shop
+          </NavLink>
+
+          <AccessibilityMenu />
+
           {user ? (
             <>
               <NavLink to={roleHome[user.role]} className={navLinkClass}>

@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
+import Alert from "../components/Alert";
+import SellerLayout from "../components/SellerLayout";
 
 const Profile = () => {
-  const { setUser } = useAuth();
+  const { user, setUser } = useAuth();
 
   const [profile, setProfile] = useState(null);
   const [form, setForm] = useState({ fullName: "", phone: "", address: "", city: "" });
@@ -74,7 +76,7 @@ const Profile = () => {
     .slice(0, 2)
     .toUpperCase();
 
-  return (
+  const content = (
     <div className="space-y-8">
       {/* Header */}
       <section className="card flex flex-col sm:flex-row items-center gap-6">
@@ -103,11 +105,12 @@ const Profile = () => {
         <section className="card lg:col-span-3" aria-labelledby="details-heading">
           <h2 id="details-heading" className="text-xl font-bold mb-5">Personal details</h2>
 
-          {message.text && (
-            <p role="status" className={`mb-4 ${message.type === "success" ? "alert-success" : "alert-error"}`}>
-              {message.text}
-            </p>
-          )}
+          <Alert
+            type={message.type || "success"}
+            message={message.text}
+            onClose={() => setMessage({ type: "", text: "" })}
+            className="mb-4"
+          />
 
           <form onSubmit={saveProfile} className="space-y-4">
             <div>
@@ -145,14 +148,12 @@ const Profile = () => {
         <section className="card lg:col-span-2 self-start" aria-labelledby="password-heading">
           <h2 id="password-heading" className="text-xl font-bold mb-5">Change password</h2>
 
-          {passwordMessage.text && (
-            <p
-              role="status"
-              className={`mb-4 ${passwordMessage.type === "success" ? "alert-success" : "alert-error"}`}
-            >
-              {passwordMessage.text}
-            </p>
-          )}
+          <Alert
+            type={passwordMessage.type || "success"}
+            message={passwordMessage.text}
+            onClose={() => setPasswordMessage({ type: "", text: "" })}
+            className="mb-4"
+          />
 
           <form onSubmit={changePassword} className="space-y-4">
             <div>
@@ -189,6 +190,8 @@ const Profile = () => {
       </div>
     </div>
   );
+
+  return user?.role === "seller" ? <SellerLayout>{content}</SellerLayout> : content;
 };
 
 export default Profile;
